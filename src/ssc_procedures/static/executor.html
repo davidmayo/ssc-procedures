@@ -12,13 +12,13 @@
       <div class="brand"><span class="brand-mark">SSC</span><span>SSC Procedures</span></div>
       <nav class="primary-nav" aria-label="Primary">
         <a class="nav-item" href="/procedures"><span class="nav-icon">▤</span>Procedures</a>
-        <a class="nav-item active" href="/runs/install-foobar-update/ops-2026-0814"><span class="nav-icon">▶</span>As-runs</a>
+        <a class="nav-item active" href="/runs"><span class="nav-icon">▶</span>As-runs</a>
       </nav>
       <div class="run-list">
         <div class="rail-label">ACTIVE AS-RUNS <span>3</span></div>
-        <a class="run-item selected" href="#"><span class="run-dot amber"></span><div><strong data-procedure-title>Install Foobar update</strong><small data-run-id>OPS-2026-0814</small></div><b>3/7</b></a>
-        <a class="run-item" href="#"><span class="run-dot green"></span><div><strong>Daily lab startup</strong><small>OPS-2026-0813</small></div><b>8/10</b></a>
-        <a class="run-item" href="#"><span class="run-dot gray"></span><div><strong>Calibrate sensor rack</strong><small>LAB-2026-0441</small></div><b>1/12</b></a>
+        <a class="run-item selected" id="selected-run-link" href="#"><span class="run-dot amber"></span><div><strong data-procedure-title>Install Foobar update</strong><small data-run-id>OPS-2026-0814</small></div><b>3/7</b></a>
+        <a class="run-item" href="/runs/view/daily-lab-startup/ops-2026-0813"><span class="run-dot green"></span><div><strong>Daily lab startup</strong><small>OPS-2026-0813</small></div><b>8/10</b></a>
+        <a class="run-item" href="/runs/view/calibrate-sensor-rack/lab-2026-0441"><span class="run-dot gray"></span><div><strong>Calibrate sensor rack</strong><small>LAB-2026-0441</small></div><b>1/12</b></a>
       </div>
       <div class="rail-bottom">
         <div class="sync-state offline"><span class="pulse"></span><div><strong>Working offline</strong><small>4 changes queued</small></div></div>
@@ -28,8 +28,8 @@
 
     <main class="workspace">
       <header class="topbar">
-        <div class="breadcrumbs"><span>As-runs</span><b>/</b><strong data-run-id>OPS-2026-0814</strong></div>
-        <div class="top-actions"><span class="offline-badge">● Offline · <span id="queued-count">4</span> queued</span><button class="btn ghost" id="print-run" type="button">Print</button><button class="btn danger-ghost" id="end-run" type="button">End run</button></div>
+        <div class="breadcrumbs"><a href="/runs">As-runs</a><b>/</b><strong id="run-breadcrumb-mode">Execute run</strong><b>/</b><strong data-run-id>OPS-2026-0814</strong></div>
+        <div class="top-actions"><span class="run-mode-badge executing" id="run-mode-badge">Actively executing</span><span class="offline-badge">● Offline · <span id="queued-count">4</span> queued</span><a class="btn primary resume-run" id="resume-run" href="#" hidden>Resume execution</a><button class="btn ghost" id="print-run" type="button">Print</button><button class="btn danger-ghost" id="end-run" type="button">End run</button></div>
       </header>
 
       <section class="page executor-page">
@@ -84,6 +84,6 @@
       <div class="modal-actions end-run-actions"><button class="btn ghost modal-cancel" type="button">Keep running</button><button class="btn danger-confirm" id="confirm-end-run" type="button">End run</button></div>
     </section>
   </div>
-  <script src="/static/executor.js"></script>
+  <script src="/static/executor.js?v=2"></script>
 </body>
 </html>

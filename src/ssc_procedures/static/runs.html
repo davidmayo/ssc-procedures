@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>As-runs · SSC Procedures</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark">SSC</span><span>SSC Procedures</span></div>
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-item" href="/procedures"><span class="nav-icon">▤</span>Procedures</a>
+        <a class="nav-item active" href="/runs"><span class="nav-icon">▶</span>As-runs</a>
+      </nav>
+      <div class="rail-bottom">
+        <div class="person"><div class="avatar">DM</div><div><strong>David Mayo</strong><small>Administrator</small></div><span>•••</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar"><div class="breadcrumbs"><strong>As-runs</strong></div></header>
+      <section class="page runs-page">
+        <div class="catalog-heading">
+          <div><h1>As-runs</h1><p>Review completed execution records or continue work that is in progress.</p></div>
+          <label class="catalog-search"><span>⌕</span><input type="search" id="run-search" placeholder="Search as-runs"></label>
+        </div>
+        <div class="run-filters" role="group" aria-label="Filter as-runs"><button class="selected" type="button" data-filter="all">All <span>6</span></button><button type="button" data-filter="in-progress">In progress <span>3</span></button><button type="button" data-filter="completed">Completed <span>3</span></button></div>
+
+        <div class="procedure-table run-table" role="table" aria-label="As-runs">
+          <div class="procedure-table-header" role="row"><span>Run</span><span>Procedure</span><span>Status</span><span>Updated</span><span></span></div>
+          <div class="run-row" role="row" data-status="in-progress" data-search="ops-2026-0815 install foobar update david mayo">
+            <div><strong>ops-2026-0815</strong><small>Started by David Mayo</small></div><span>Install Foobar update</span><span class="run-status in-progress"><i></i>In progress · 2/6</span><span>Just now</span><div class="run-row-actions"><a class="btn ghost small" href="/runs/view/install-foobar-update/ops-2026-0815">View</a><a class="btn primary small" href="/runs/execute/install-foobar-update/ops-2026-0815">Continue</a></div>
+          </div>
+          <div class="run-row" role="row" data-status="in-progress" data-search="ops-2026-0813 daily lab startup aisha khan">
+            <div><strong>ops-2026-0813</strong><small>Started by Aisha Khan</small></div><span>Daily lab startup</span><span class="run-status in-progress"><i></i>In progress · 8/10</span><span>12 min ago</span><div class="run-row-actions"><a class="btn ghost small" href="/runs/view/daily-lab-startup/ops-2026-0813">View</a><a class="btn primary small" href="/runs/execute/daily-lab-startup/ops-2026-0813">Continue</a></div>
+          </div>
+          <div class="run-row" role="row" data-status="in-progress" data-search="lab-2026-0441 calibrate sensor rack jordan reed">
+            <div><strong>lab-2026-0441</strong><small>Started by Jordan Reed</small></div><span>Calibrate sensor rack</span><span class="run-status in-progress"><i></i>In progress · 1/12</span><span>38 min ago</span><div class="run-row-actions"><a class="btn ghost small" href="/runs/view/calibrate-sensor-rack/lab-2026-0441">View</a><a class="btn primary small" href="/runs/execute/calibrate-sensor-rack/lab-2026-0441">Continue</a></div>
+          </div>
+          <div class="run-row" role="row" data-status="completed" data-search="ops-2026-0808 install foobar update aisha khan">
+            <div><strong>ops-2026-0808</strong><small>Run by Aisha Khan</small></div><span>Install Foobar update</span><span class="run-status completed"><i></i>Completed · 6/6</span><span>August 8, 2026</span><div class="run-row-actions"><a class="btn ghost small" href="/runs/view/install-foobar-update/ops-2026-0808">View</a></div>
+          </div>
+          <div class="run-row" role="row" data-status="completed" data-search="lab-2026-0437 collect environment readings david mayo">
+            <div><strong>lab-2026-0437</strong><small>Run by David Mayo</small></div><span>Collect environment readings</span><span class="run-status completed"><i></i>Completed · 9/9</span><span>August 7, 2026</span><div class="run-row-actions"><a class="btn ghost small" href="/runs/view/collect-environment-readings/lab-2026-0437">View</a></div>
+          </div>
+          <div class="run-row" role="row" data-status="completed" data-search="ops-2026-0794 archive system logs jordan reed">
+            <div><strong>ops-2026-0794</strong><small>Run by Jordan Reed</small></div><span>Archive system logs</span><span class="run-status completed"><i></i>Completed · 5/5</span><span>August 5, 2026</span><div class="run-row-actions"><a class="btn ghost small" href="/runs/view/archive-system-logs/ops-2026-0794">View</a></div>
+          </div>
+          <div class="catalog-empty" id="run-empty" hidden>No as-runs match these filters.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/runs.js"></script>
+</body>
+</html>

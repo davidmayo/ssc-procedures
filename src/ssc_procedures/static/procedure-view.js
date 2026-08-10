@@ -9,6 +9,7 @@ const runButton = document.querySelector("#run-procedure");
 const runForm = document.querySelector("#run-procedure-form");
 const runIdInput = document.querySelector("#new-run-id");
 const runIdError = document.querySelector("#run-id-error");
+const editProcedureLink = document.querySelector("#edit-procedure-link");
 
 const procedures = {
   "install-foobar-update": {
@@ -51,6 +52,7 @@ const procedure = procedures[procedureId] || {
 title.textContent = procedure.title;
 description.textContent = procedure.description;
 idLabel.textContent = procedureId;
+editProcedureLink.href = `/procedures/edit/${encodeURIComponent(procedureId)}`;
 document.title = `${procedure.title} · SSC Procedures`;
 
 procedure.versions.forEach((version, index) => {
@@ -106,5 +108,5 @@ runForm.addEventListener("submit", (event) => {
     runIdInput.focus();
     return;
   }
-  location.href = `/runs/${encodeURIComponent(procedureId)}/${encodeURIComponent(runId)}`;
+  location.href = `/runs/execute/${encodeURIComponent(procedureId)}/${encodeURIComponent(runId)}`;
 });

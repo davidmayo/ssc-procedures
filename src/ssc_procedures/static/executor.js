@@ -1,6 +1,10 @@
 const segments = location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
-const procedureId = segments[1] || "install-foobar-update";
-const runId = segments[2] || "ops-2026-0814";
+const runMode = segments[1] === "view" ? "view" : "execute";
+const procedureId = segments[2] || "install-foobar-update";
+const runId = segments[3] || "ops-2026-0814";
+const isViewing = runMode === "view";
+const completedRunIds = new Set(["ops-2026-0808", "lab-2026-0437", "ops-2026-0794"]);
+const isCompletedRun = completedRunIds.has(runId.toLowerCase());
 
 const procedureNames = {
   "install-foobar-update": "Install Foobar update",
@@ -23,6 +27,7 @@ document.querySelectorAll("[data-run-id]").forEach((element) => {
 });
 document.querySelector("#run-kicker").textContent = `ACTIVE AS-RUN · ${runId}`;
 document.title = `${runId} · ${procedureTitle} · SSC Procedures`;
+document.querySelector("#selected-run-link").href = `/runs/view/${encodeURIComponent(procedureId)}/${encodeURIComponent(runId)}`;
 
 const stream = document.querySelector(".execution-stream");
 const activityFeed = document.querySelector("#activity-feed");
@@ -49,6 +54,7 @@ function stepName(card) {
 }
 
 function queueChange() {
+  if (isViewing) return;
   queuedChanges += 1;
   queuedCount.textContent = queuedChanges;
   const railCount = document.querySelector(".sync-state.offline small");
@@ -88,7 +94,7 @@ function actionButtons() {
 }
 
 function startStep(card) {
-  if (runEnded || !card.classList.contains("pending")) return;
+  if (isViewing || runEnded || !card.classList.contains("pending")) return;
   card.classList.remove("pending");
   card.classList.add("active-step");
   const control = card.querySelector(".status-control");
@@ -121,7 +127,7 @@ function completionLine() {
 }
 
 function completeStep(card) {
-  if (runEnded || !card.classList.contains("active-step")) return;
+  if (isViewing || runEnded || !card.classList.contains("active-step")) return;
   const missingInput = [...card.querySelectorAll(".operator-input[required]")]
     .find((input) => !input.value.trim());
   if (missingInput) {
@@ -161,7 +167,7 @@ function completeStep(card) {
 }
 
 function openAnnotationEditor(card) {
-  if (runEnded) return;
+  if (isViewing || runEnded) return;
   const existing = card.querySelector(".annotation-editor");
   if (existing) {
     existing.querySelector("textarea").focus();
@@ -212,7 +218,7 @@ function saveAnnotation(card, editor) {
 }
 
 function startTimer(chip) {
-  if (chip.dataset.running === "true" || runEnded) return;
+  if (chip.dataset.running === "true" || isViewing || runEnded) return;
   chip.dataset.running = "true";
   let remaining = 30;
   chip.textContent = "◷ 00:30";
@@ -228,11 +234,13 @@ function startTimer(chip) {
   }, 1000);
 }
 
-stream.querySelectorAll(".pending .status-control").forEach((control) => {
-  control.setAttribute("role", "button");
-  control.setAttribute("tabindex", "0");
-  control.setAttribute("aria-label", "Start step");
-});
+if (!isViewing) {
+  stream.querySelectorAll(".pending .status-control").forEach((control) => {
+    control.setAttribute("role", "button");
+    control.setAttribute("tabindex", "0");
+    control.setAttribute("aria-label", "Start step");
+  });
+}
 
 stream.addEventListener("click", (event) => {
   const card = event.target.closest(".execution-step");
@@ -288,7 +296,7 @@ document.querySelector("#confirm-end-run").addEventListener("click", () => {
 });
 
 document.querySelector(".invite").addEventListener("click", (event) => {
-  if (event.currentTarget.dataset.added) return;
+  if (isViewing || event.currentTarget.dataset.added) return;
   const avatar = document.createElement("span");
   avatar.className = "avatar green overlap just-added";
   avatar.textContent = "JR";
@@ -298,4 +306,72 @@ document.querySelector(".invite").addEventListener("click", (event) => {
   addActivity("Jordan Reed joined the run", "blue", "Jordan Reed");
 });
 
+function configureMode() {
+  const modeBadge = document.querySelector("#run-mode-badge");
+  const breadcrumbMode = document.querySelector("#run-breadcrumb-mode");
+  const offlineBadge = document.querySelector(".offline-badge");
+  const endButton = document.querySelector("#end-run");
+  const resumeButton = document.querySelector("#resume-run");
+
+  if (!isViewing) {
+    modeBadge.textContent = "Actively executing";
+    modeBadge.className = "run-mode-badge executing";
+    breadcrumbMode.textContent = "Execute run";
+    document.querySelector("#run-kicker").textContent = `ACTIVELY EXECUTING · ${runId}`;
+    return;
+  }
+
+  document.body.classList.add("view-run-mode");
+  breadcrumbMode.textContent = "View run";
+  offlineBadge.hidden = true;
+  endButton.hidden = true;
+  document.querySelector(".sync-state.offline").hidden = true;
+  document.querySelector(".invite").hidden = true;
+  modeBadge.className = `run-mode-badge ${isCompletedRun ? "completed" : "viewing"}`;
+  modeBadge.textContent = isCompletedRun ? "Completed · Read only" : "Viewing · Read only";
+  document.querySelector("#run-kicker").textContent = `${isCompletedRun ? "COMPLETED" : "VIEWING"} AS-RUN · ${runId}`;
+
+  if (!isCompletedRun) {
+    resumeButton.hidden = false;
+    resumeButton.href = `/runs/execute/${encodeURIComponent(procedureId)}/${encodeURIComponent(runId)}`;
+  }
+  stream.querySelectorAll(".active-actions, .annotation-editor").forEach((control) => control.remove());
+  stream.querySelectorAll(".status-control").forEach((control) => {
+    control.removeAttribute("role");
+    control.removeAttribute("tabindex");
+    control.removeAttribute("aria-label");
+    control.setAttribute("aria-hidden", "true");
+  });
+  stream.querySelectorAll(".timer-chip").forEach((timer) => {
+    timer.classList.add("readonly-timer");
+    timer.removeAttribute("tabindex");
+  });
+  stream.querySelectorAll(".operator-input").forEach((input) => {
+    const value = document.createElement("div");
+    value.className = `readonly-recorded-value${input.value ? "" : " empty"}`;
+    value.textContent = input.value || "Not yet recorded";
+    input.replaceWith(value);
+  });
+}
+
+function configureCompletedRun() {
+  if (!isCompletedRun) return;
+  stream.querySelectorAll(".execution-step").forEach((card) => {
+    card.classList.remove("pending", "active-step");
+    card.classList.add("done");
+    const control = card.querySelector(".status-control");
+    control.className = "status-control";
+    control.textContent = "✓";
+    const label = card.querySelector(".step-heading div > span");
+    label.textContent = stepName(card);
+    card.querySelector(".active-actions")?.remove();
+    card.querySelectorAll(".operator-input").forEach((input) => {
+      if (!input.value) input.value = "4.12.0";
+      input.disabled = true;
+    });
+  });
+}
+
+configureMode();
+configureCompletedRun();
 updateProgress();

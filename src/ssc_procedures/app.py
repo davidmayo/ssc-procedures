@@ -39,12 +39,27 @@ def procedure_view(procedure_id: str) -> FileResponse:
 
 @app.get("/executor", include_in_schema=False)
 def legacy_executor() -> RedirectResponse:
-    return RedirectResponse("/runs/install-foobar-update/ops-2026-0814")
+    return RedirectResponse("/runs/execute/install-foobar-update/ops-2026-0814")
+
+
+@app.get("/runs", include_in_schema=False)
+def runs() -> FileResponse:
+    return FileResponse(STATIC_DIR / "runs.html")
+
+
+@app.get("/runs/view/{procedure_id}/{run_id}", include_in_schema=False)
+def view_run(procedure_id: str, run_id: str) -> FileResponse:
+    return FileResponse(STATIC_DIR / "executor.html")
+
+
+@app.get("/runs/execute/{procedure_id}/{run_id}", include_in_schema=False)
+def executor(procedure_id: str, run_id: str) -> FileResponse:
+    return FileResponse(STATIC_DIR / "executor.html")
 
 
 @app.get("/runs/{procedure_id}/{run_id}", include_in_schema=False)
-def executor(procedure_id: str, run_id: str) -> FileResponse:
-    return FileResponse(STATIC_DIR / "executor.html")
+def legacy_run(procedure_id: str, run_id: str) -> RedirectResponse:
+    return RedirectResponse(f"/runs/execute/{procedure_id}/{run_id}")
 
 
 @app.get("/health", include_in_schema=False)
