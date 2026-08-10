@@ -4,6 +4,11 @@ const description = document.querySelector("#view-description");
 const idLabel = document.querySelector("#view-id");
 const versionSelect = document.querySelector("#version-select");
 const versionLabel = document.querySelector("#view-version-label");
+const runModal = document.querySelector("#run-procedure-modal");
+const runButton = document.querySelector("#run-procedure");
+const runForm = document.querySelector("#run-procedure-form");
+const runIdInput = document.querySelector("#new-run-id");
+const runIdError = document.querySelector("#run-id-error");
 
 const procedures = {
   "install-foobar-update": {
@@ -67,3 +72,39 @@ function updateVersion() {
 
 versionSelect.addEventListener("change", updateVersion);
 updateVersion();
+
+function openRunModal() {
+  runModal.hidden = false;
+  document.body.classList.add("modal-open");
+  runIdInput.value = "";
+  runIdError.textContent = "";
+  runIdInput.removeAttribute("aria-invalid");
+  runIdInput.focus();
+}
+
+function closeRunModal() {
+  runModal.hidden = true;
+  document.body.classList.remove("modal-open");
+  runButton.focus();
+}
+
+runButton.addEventListener("click", openRunModal);
+runModal.querySelector(".modal-close").addEventListener("click", closeRunModal);
+runModal.querySelector(".modal-cancel").addEventListener("click", closeRunModal);
+runModal.addEventListener("click", (event) => {
+  if (event.target === runModal) closeRunModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !runModal.hidden) closeRunModal();
+});
+runForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const runId = runIdInput.value.trim();
+  if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(runId)) {
+    runIdInput.setAttribute("aria-invalid", "true");
+    runIdError.textContent = "Enter a valid run ID such as ops-2026-0815.";
+    runIdInput.focus();
+    return;
+  }
+  location.href = `/runs/${encodeURIComponent(procedureId)}/${encodeURIComponent(runId)}`;
+});

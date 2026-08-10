@@ -38,7 +38,12 @@ def procedure_view(procedure_id: str) -> FileResponse:
 
 
 @app.get("/executor", include_in_schema=False)
-def executor() -> FileResponse:
+def legacy_executor() -> RedirectResponse:
+    return RedirectResponse("/runs/install-foobar-update/ops-2026-0814")
+
+
+@app.get("/runs/{procedure_id}/{run_id}", include_in_schema=False)
+def executor(procedure_id: str, run_id: str) -> FileResponse:
     return FileResponse(STATIC_DIR / "executor.html")
 
 

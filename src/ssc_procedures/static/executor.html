@@ -12,11 +12,11 @@
       <div class="brand"><span class="brand-mark">SSC</span><span>SSC Procedures</span></div>
       <nav class="primary-nav" aria-label="Primary">
         <a class="nav-item" href="/procedures"><span class="nav-icon">▤</span>Procedures</a>
-        <a class="nav-item active" href="/executor"><span class="nav-icon">▶</span>As-runs</a>
+        <a class="nav-item active" href="/runs/install-foobar-update/ops-2026-0814"><span class="nav-icon">▶</span>As-runs</a>
       </nav>
       <div class="run-list">
         <div class="rail-label">ACTIVE AS-RUNS <span>3</span></div>
-        <a class="run-item selected" href="#"><span class="run-dot amber"></span><div><strong>Install Foobar update</strong><small>OPS-2026-0814</small></div><b>3/7</b></a>
+        <a class="run-item selected" href="#"><span class="run-dot amber"></span><div><strong data-procedure-title>Install Foobar update</strong><small data-run-id>OPS-2026-0814</small></div><b>3/7</b></a>
         <a class="run-item" href="#"><span class="run-dot green"></span><div><strong>Daily lab startup</strong><small>OPS-2026-0813</small></div><b>8/10</b></a>
         <a class="run-item" href="#"><span class="run-dot gray"></span><div><strong>Calibrate sensor rack</strong><small>LAB-2026-0441</small></div><b>1/12</b></a>
       </div>
@@ -28,16 +28,16 @@
 
     <main class="workspace">
       <header class="topbar">
-        <div class="breadcrumbs"><span>As-runs</span><b>/</b><strong>OPS-2026-0814</strong></div>
-        <div class="top-actions"><span class="offline-badge">● Offline · 4 queued</span><button class="btn ghost">Print</button><button class="btn danger-ghost">End run</button></div>
+        <div class="breadcrumbs"><span>As-runs</span><b>/</b><strong data-run-id>OPS-2026-0814</strong></div>
+        <div class="top-actions"><span class="offline-badge">● Offline · <span id="queued-count">4</span> queued</span><button class="btn ghost" id="print-run" type="button">Print</button><button class="btn danger-ghost" id="end-run" type="button">End run</button></div>
       </header>
 
       <section class="page executor-page">
         <div class="run-header">
-          <div><div class="eyebrow">ACTIVE AS-RUN · OPS-2026-0814</div><h1>Install Foobar update</h1><p>Procedure v1.2.0 · Started today at 09:42 by David Mayo</p></div>
+          <div><div class="eyebrow" id="run-kicker">ACTIVE AS-RUN · OPS-2026-0814</div><h1 data-procedure-title>Install Foobar update</h1><p>Procedure v1.2.0 · Started today at 09:42 by David Mayo</p></div>
           <div class="operator-stack"><span class="avatar blue">DM</span><span class="avatar orange overlap">AK</span><button class="invite">＋ Add operator</button></div>
         </div>
-        <div class="progress-block"><div class="progress-meta"><strong>3 of 7 steps complete</strong><span>43% · About 5 min remaining</span></div><div class="progress-track"><span style="width:43%"></span></div></div>
+        <div class="progress-block"><div class="progress-meta"><strong id="progress-count">2 of 5 steps complete</strong><span id="progress-detail">40% · About 3 min remaining</span></div><div class="progress-track"><span id="progress-bar" style="width:40%"></span></div></div>
 
         <div class="executor-layout">
           <div class="execution-stream">
@@ -49,15 +49,23 @@
             </article>
             <div class="subprocedure-label"><span></span><b>SUB-PROCEDURE · REBOOT-COMPUTER v2.3.4</b><span></span></div>
             <article class="execution-step active-step">
-              <div class="status-control active-ring"><span></span></div><div class="execution-body"><div class="step-heading"><div><span>STEP 3.1 · IN PROGRESS</span><h2>Close all open applications</h2></div><time>Started 09:52</time></div><p>Save any open work and close all applications before restarting the workstation.</p><div class="active-actions"><button class="btn success">✓ Mark complete</button><button class="btn ghost">＋ Add annotation</button><button class="icon-btn">•••</button></div></div>
+              <div class="status-control active-ring"><span></span></div><div class="execution-body"><div class="step-heading"><div><span>STEP 3.1 · IN PROGRESS</span><h2>Close all open applications</h2></div><time>Started 09:52</time></div><p>Save any open work and close all applications before restarting the workstation.</p><div class="active-actions"><button class="btn success complete-step" type="button">✓ Mark complete</button><button class="btn ghost add-annotation" type="button">＋ Add annotation</button></div></div>
             </article>
             <article class="execution-step pending"><div class="status-control"></div><div class="execution-body"><div class="step-heading"><div><span>STEP 3.2 · NOT STARTED</span><h2>Hold the power button until the screen goes blank</h2></div></div></div></article>
             <article class="execution-step pending"><div class="status-control"></div><div class="execution-body"><div class="step-heading"><div><span>STEP 3.3 · NOT STARTED</span><h2>Wait 30 seconds</h2></div><span class="timer-chip">◷ 00:30</span></div></div></article>
+            <article class="execution-step pending user-input-step">
+              <div class="status-control"></div>
+              <div class="execution-body">
+                <div class="step-heading"><div><span>STEP 4 · NOT STARTED</span><h2>Verify the installed version</h2></div></div>
+                <p>Open Foobar and enter the version shown under Help → About.</p>
+                <label class="operator-input-field"><span>Installed version <b>Required</b></span><input class="operator-input" type="text" placeholder="e.g. 4.12.0" required data-record-label="Installed version" disabled></label>
+              </div>
+            </article>
           </div>
 
           <aside class="activity-panel">
-            <div class="panel-title"><strong>Run activity</strong><button>×</button></div>
-            <div class="activity-feed">
+            <div class="panel-title"><strong>Run activity</strong><button id="close-activity" type="button" aria-label="Close activity">×</button></div>
+            <div class="activity-feed" id="activity-feed">
               <div class="activity-entry"><span class="timeline-dot green"></span><div><strong>Step 3.1 started</strong><p>David Mayo · 09:52</p></div></div>
               <div class="activity-entry"><span class="timeline-dot amber"></span><div><strong>Annotation added</strong><p>Aisha Khan · 09:50</p><small>Queued for sync</small></div></div>
               <div class="activity-entry"><span class="timeline-dot green"></span><div><strong>Step 2 completed</strong><p>David Mayo · 09:51</p></div></div>
@@ -70,5 +78,12 @@
       </section>
     </main>
   </div>
+  <div class="modal-backdrop" id="end-run-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="end-run-title">
+      <div class="modal-heading"><div><h2 id="end-run-title">End this run?</h2><p>Incomplete steps will remain recorded as not attempted.</p></div><button class="modal-close" type="button" aria-label="Close">×</button></div>
+      <div class="modal-actions end-run-actions"><button class="btn ghost modal-cancel" type="button">Keep running</button><button class="btn danger-confirm" id="confirm-end-run" type="button">End run</button></div>
+    </section>
+  </div>
+  <script src="/static/executor.js"></script>
 </body>
 </html>
