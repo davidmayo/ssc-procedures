@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procedures · SSC Procedures</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark">SSC</span><span>SSC Procedures</span></div>
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-item active" href="/procedures"><span class="nav-icon">▤</span>Procedures</a>
+        <a class="nav-item" href="/executor"><span class="nav-icon">▶</span>As-runs</a>
+      </nav>
+      <div class="rail-bottom">
+        <div class="person"><div class="avatar">DM</div><div><strong>David Mayo</strong><small>Administrator</small></div><span>•••</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><strong>Procedures</strong></div>
+        <div class="top-actions"><button class="btn primary" id="new-procedure" type="button">＋ New procedure</button></div>
+      </header>
+
+      <section class="page procedures-page">
+        <div class="catalog-heading">
+          <div><h1>Procedures</h1><p>Create, review, and publish the procedures used by your team.</p></div>
+          <label class="catalog-search"><span>⌕</span><input type="search" id="procedure-search" placeholder="Search procedures"></label>
+        </div>
+
+        <div class="procedure-table" role="table" aria-label="Available procedures">
+          <div class="procedure-table-header" role="row"><span>Procedure</span><span>Latest version</span><span>Last updated</span><span></span></div>
+          <a class="procedure-row" role="row" href="/procedures/view/install-foobar-update" data-search="install foobar update workstation software">
+            <div><strong>Install Foobar update</strong><small>install-foobar-update</small></div><span class="catalog-version">1.2.0</span><span>August 8, 2026</span><span class="row-arrow">→</span>
+          </a>
+          <a class="procedure-row" role="row" href="/procedures/view/reboot-computer" data-search="reboot computer operations workstation">
+            <div><strong>Reboot computer</strong><small>reboot-computer</small></div><span class="catalog-version">2.3.4</span><span>August 2, 2026</span><span class="row-arrow">→</span>
+          </a>
+          <a class="procedure-row" role="row" href="/procedures/view/validate-baz" data-search="validate baz quality verification">
+            <div><strong>Validate Baz</strong><small>validate-baz</small></div><span class="catalog-version">3.0.12</span><span>July 29, 2026</span><span class="row-arrow">→</span>
+          </a>
+          <a class="procedure-row" role="row" href="/procedures/view/collect-environment-readings" data-search="collect environment readings lab sensors">
+            <div><strong>Collect environment readings</strong><small>collect-environment-readings</small></div><span class="catalog-version draft-version">Draft 0.8.0</span><span>July 24, 2026</span><span class="row-arrow">→</span>
+          </a>
+          <a class="procedure-row" role="row" href="/procedures/view/archive-system-logs" data-search="archive system logs maintenance">
+            <div><strong>Archive system logs</strong><small>archive-system-logs</small></div><span class="catalog-version">1.4.2</span><span>July 18, 2026</span><span class="row-arrow">→</span>
+          </a>
+          <div class="catalog-empty" id="catalog-empty" hidden>No procedures match your search.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="new-procedure-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="new-procedure-title">
+      <div class="modal-heading"><div><h2 id="new-procedure-title">New procedure</h2><p>Choose a permanent ID for this procedure.</p></div><button class="modal-close" type="button" aria-label="Close">×</button></div>
+      <form id="new-procedure-form">
+        <label class="modal-field"><span>Procedure ID</span><input id="new-procedure-id" type="text" autocomplete="off" placeholder="e.g. inspect-antenna-array" aria-describedby="procedure-id-help procedure-id-error"></label>
+        <p class="field-help" id="procedure-id-help">Use lowercase letters, numbers, and hyphens. The ID cannot be changed later.</p>
+        <p class="field-error" id="procedure-id-error" aria-live="polite"></p>
+        <div class="modal-actions"><button class="btn ghost modal-cancel" type="button">Cancel</button><button class="btn primary" type="submit">Create procedure</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="/static/procedures.js"></script>
+</body>
+</html>

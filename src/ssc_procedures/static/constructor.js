@@ -5,6 +5,7 @@ const procedureDescription = document.querySelector("#procedure-description");
 const procedureSummary = document.querySelector("#procedure-interface-summary");
 const procedureEditorHost = document.querySelector("#procedure-editor-host");
 const editProcedureButton = document.querySelector("#edit-procedure");
+const procedureId = decodeURIComponent(location.pathname.split("/").filter(Boolean).at(-1) || "install-foobar-update");
 
 let procedureDefinition = {
   title: procedureTitle.textContent,
@@ -12,6 +13,18 @@ let procedureDefinition = {
   parameters: [],
   outputs: [],
 };
+
+if (procedureId !== "install-foobar-update") {
+  const suggestedTitle = procedureId
+    .split("-")
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
+  procedureDefinition.title = suggestedTitle || "New procedure";
+  procedureDefinition.description = "Add a description for this procedure.";
+  procedureTitle.textContent = procedureDefinition.title;
+  procedureDescription.textContent = procedureDefinition.description;
+}
 
 const processes = [
   {
@@ -140,6 +153,7 @@ function openProcedureEditor() {
   editor.innerHTML = `
     <div class="procedure-editor-heading"><div><h2>Define this procedure</h2></div><small>Changes remain local to this mockup.</small></div>
     <div class="procedure-core-fields">
+      <label class="editor-field procedure-id-field"><span>ID</span><input class="procedure-id-input" type="text" readonly aria-readonly="true"></label>
       <label class="editor-field"><span>TITLE</span><input class="procedure-title-input" type="text" maxlength="120"></label>
       <label class="editor-field"><span>DESCRIPTION</span><textarea class="procedure-description-input" maxlength="1000" placeholder="Describe when and why this procedure is used."></textarea></label>
     </div>
@@ -153,6 +167,7 @@ function openProcedureEditor() {
     </div>
     <div class="editor-actions procedure-editor-actions"><span class="editor-hint">Esc to cancel</span><button class="btn ghost cancel-procedure" type="button">Cancel</button><button class="btn primary save-procedure" type="button">Save details</button></div>`;
   procedureEditorHost.append(editor);
+  editor.querySelector(".procedure-id-input").value = procedureId;
   editor.querySelector(".procedure-title-input").value = procedureDefinition.title;
   editor.querySelector(".procedure-description-input").value = procedureDefinition.description;
   const parameterList = editor.querySelector(".procedure-parameters");

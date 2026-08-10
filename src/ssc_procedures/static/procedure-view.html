@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View procedure · SSC Procedures</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark">SSC</span><span>SSC Procedures</span></div>
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-item active" href="/procedures"><span class="nav-icon">▤</span>Procedures</a>
+        <a class="nav-item" href="/executor"><span class="nav-icon">▶</span>As-runs</a>
+      </nav>
+      <div class="rail-bottom">
+        <div class="person"><div class="avatar">DM</div><div><strong>David Mayo</strong><small>Administrator</small></div><span>•••</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><a href="/procedures">Procedures</a><b>/</b><strong>View procedure</strong></div>
+        <div class="top-actions version-controls">
+          <label for="version-select">Version</label>
+          <select id="version-select" aria-label="Procedure version"></select>
+        </div>
+      </header>
+
+      <section class="page procedure-view-page">
+        <div class="view-heading">
+          <div><h1 id="view-title">Install Foobar update</h1><p id="view-description">Safely install the approved Foobar desktop update on an operations workstation.</p></div>
+          <div class="view-identity"><span>ID</span><code id="view-id">install-foobar-update</code></div>
+        </div>
+
+        <div class="view-version-note"><span class="version-status-dot"></span><strong id="view-version-label">Version 1.2.0</strong><span>Published August 8, 2026</span></div>
+
+        <div class="steps-column view-steps">
+          <article class="step-card view-step">
+            <div class="step-number">1</div>
+            <div class="step-body"><h2>Download the approved installer</h2><p>Download <code>foobar.exe</code> from the internal software catalog. Confirm the file checksum before continuing.</p><div class="meta-chips"><span>📎 checksum.txt</span><span>Required</span></div></div>
+          </article>
+
+          <article class="step-card view-step">
+            <div class="step-number">2</div>
+            <div class="step-body"><h2>Run the installer</h2><p>Launch the installer as an administrator and accept the standard configuration.</p><div class="callout caution"><b>!</b><span><strong>Before continuing</strong> Close all open Foobar sessions on this workstation.</span></div></div>
+          </article>
+
+          <article class="step-card linked view-step">
+            <div class="step-number link-number">↳</div>
+            <div class="step-body"><h2>Reboot computer <span class="link-arrow">↗</span></h2><p>Executes the approved workstation reboot sequence.</p><div class="meta-line"><span class="tag">REBOOT-COMPUTER</span><span class="constraint">Version <strong>≥2.0.0, &lt;3.0.0</strong></span><span class="resolved">Resolves to v2.3.4</span></div></div>
+          </article>
+
+          <article class="step-card view-step">
+            <div class="step-number">4</div>
+            <div class="step-body"><h2>Verify the installed version</h2><p>Open Foobar and record the version shown under Help → About.</p><div class="input-preview"><span>↳</span><div><small>Operator response</small><strong>Installed version</strong></div><span class="type-pill">Text</span></div></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/procedure-view.js"></script>
+</body>
+</html>

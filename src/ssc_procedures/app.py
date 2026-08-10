@@ -14,12 +14,27 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 @app.get("/", include_in_schema=False)
 def index() -> RedirectResponse:
-    return RedirectResponse("/constructor")
+    return RedirectResponse("/procedures")
 
 
 @app.get("/constructor", include_in_schema=False)
-def constructor() -> FileResponse:
+def legacy_constructor() -> RedirectResponse:
+    return RedirectResponse("/procedures/edit/install-foobar-update")
+
+
+@app.get("/procedures", include_in_schema=False)
+def procedures() -> FileResponse:
+    return FileResponse(STATIC_DIR / "procedures.html")
+
+
+@app.get("/procedures/edit/{procedure_id}", include_in_schema=False)
+def constructor(procedure_id: str) -> FileResponse:
     return FileResponse(STATIC_DIR / "constructor.html")
+
+
+@app.get("/procedures/view/{procedure_id}", include_in_schema=False)
+def procedure_view(procedure_id: str) -> FileResponse:
+    return FileResponse(STATIC_DIR / "procedure-view.html")
 
 
 @app.get("/executor", include_in_schema=False)
