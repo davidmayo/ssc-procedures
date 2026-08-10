@@ -127,7 +127,7 @@ function saveProcedure(editor) {
   };
   procedureTitle.textContent = procedureDefinition.title;
   procedureDescription.textContent = procedureDefinition.description || "No description provided.";
-  document.title = `${procedureDefinition.title} · Relay`;
+  document.title = `${procedureDefinition.title} · SSC Procedures`;
   renderProcedureSummary();
   closeProcedureEditor();
 }
@@ -138,7 +138,7 @@ function openProcedureEditor() {
   editProcedureButton.disabled = true;
   const editor = makeElement("div", "procedure-editor just-added");
   editor.innerHTML = `
-    <div class="procedure-editor-heading"><div><span>PROCEDURE DETAILS</span><h2>Define this procedure</h2></div><small>Changes remain local to this mockup.</small></div>
+    <div class="procedure-editor-heading"><div><h2>Define this procedure</h2></div><small>Changes remain local to this mockup.</small></div>
     <div class="procedure-core-fields">
       <label class="editor-field"><span>TITLE</span><input class="procedure-title-input" type="text" maxlength="120"></label>
       <label class="editor-field"><span>DESCRIPTION</span><textarea class="procedure-description-input" maxlength="1000" placeholder="Describe when and why this procedure is used."></textarea></label>
@@ -175,7 +175,7 @@ function updateSummary() {
   const count = cards.length;
   const processCount = cards.filter((card) => card.classList.contains("linked")).length;
   const processLabel = processCount === 1 ? "process" : "processes";
-  stepSummary.textContent = `${count} steps · ${processCount} ${processLabel} · ~${count + 4} min`;
+  if (stepSummary) stepSummary.textContent = `${count} steps · ${processCount} ${processLabel} · ~${count + 4} min`;
 }
 
 function renumberSteps() {
@@ -319,7 +319,7 @@ function saveInstructionStep(card) {
 
   const [firstLine, ...remainingLines] = instructions.split(/\r?\n/);
   const body = makeElement("div", "step-body");
-  body.append(makeElement("div", "step-kind", "STEP"), makeElement("h2", "", firstLine.trim()));
+  body.append(makeElement("h2", "", firstLine.trim()));
   const details = remainingLines.join("\n").trim();
   if (details) body.append(makeElement("p", "preserve-lines", details));
 
@@ -362,7 +362,6 @@ function saveProcessStep(card) {
   }
 
   const body = makeElement("div", "step-body");
-  body.append(makeElement("div", "step-kind purple", "PROCESS"));
   const heading = makeElement("h2", "", process.name + " ");
   heading.append(makeElement("span", "link-arrow", "↗"));
   body.append(heading, makeElement("p", "", "Execute this process as part of the current procedure."));

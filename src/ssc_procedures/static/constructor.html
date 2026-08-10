@@ -3,82 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Procedure Constructor · Relay</title>
+  <title>Procedure Constructor · SSC Procedures</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="rail">
-      <div class="brand"><span class="brand-mark">R</span><span>Relay</span></div>
+      <div class="brand"><span class="brand-mark">SSC</span><span>SSC Procedures</span></div>
       <nav class="primary-nav" aria-label="Primary">
         <a class="nav-item active" href="/constructor"><span class="nav-icon">▤</span>Procedures</a>
         <a class="nav-item" href="/executor"><span class="nav-icon">▶</span>As-runs</a>
-        <a class="nav-item" href="#"><span class="nav-icon">⌁</span>Activity</a>
       </nav>
       <div class="rail-bottom">
-        <div class="sync-state"><span class="pulse"></span><div><strong>All changes saved</strong><small>Synced 12 sec ago</small></div></div>
         <div class="person"><div class="avatar">DM</div><div><strong>David Mayo</strong><small>Administrator</small></div><span>•••</span></div>
       </div>
     </aside>
 
     <main class="workspace">
       <header class="topbar">
-        <div class="breadcrumbs"><span>Procedures</span><b>/</b><span>Operations</span><b>/</b><strong>Install Foobar update</strong></div>
-        <div class="top-actions"><button class="btn ghost">Preview</button><button class="btn primary">Publish v1.0.0</button></div>
+        <div class="breadcrumbs"><span>Procedures</span><b>/</b><strong>Edit procedure</strong></div>
+        <div class="top-actions"><button class="btn ghost">Save draft version</button><button class="btn primary">Publish new version</button></div>
       </header>
 
       <section class="page constructor-page">
         <div class="page-heading">
-          <div class="procedure-heading-copy"><div class="eyebrow">PROCEDURE CONSTRUCTOR</div><div class="title-row"><h1 id="procedure-title">Install Foobar update</h1></div><p id="procedure-description">Safely install the approved Foobar desktop update on an operations workstation.</p><div id="procedure-interface-summary" class="procedure-interface-summary"></div></div>
+          <div class="procedure-heading-copy"><div class="title-row"><h1 id="procedure-title">Install Foobar update</h1></div><p id="procedure-description">Safely install the approved Foobar desktop update on an operations workstation.</p><div id="procedure-interface-summary" class="procedure-interface-summary"></div></div>
           <button class="btn ghost" id="edit-procedure" type="button">✎ Edit details</button>
         </div>
         <section id="procedure-editor-host"></section>
 
         <div class="builder-layout">
           <div class="steps-column">
-            <div class="section-label"><span>STEPS</span><span id="step-summary">4 steps · 1 sub-procedure · ~8 min</span></div>
-
             <article class="step-card">
               <div class="drag">⠿</div><div class="step-number">1</div>
-              <div class="step-body"><div class="step-kind">INSTRUCTION</div><h2>Download the approved installer</h2><p>Download <code>foobar.exe</code> from the internal software catalog. Confirm the file checksum before continuing.</p><div class="meta-chips"><span>📎 checksum.txt</span><span>Required</span></div></div>
+              <div class="step-body"><h2>Download the approved installer</h2><p>Download <code>foobar.exe</code> from the internal software catalog. Confirm the file checksum before continuing.</p><div class="meta-chips"><span>📎 checksum.txt</span><span>Required</span></div></div>
               <button class="step-menu">•••</button>
             </article>
 
             <article class="step-card">
               <div class="drag">⠿</div><div class="step-number">2</div>
-              <div class="step-body"><div class="step-kind">INSTRUCTION</div><h2>Run the installer</h2><p>Launch the installer as an administrator and accept the standard configuration.</p><div class="callout caution"><b>!</b><span><strong>Before continuing</strong> Close all open Foobar sessions on this workstation.</span></div></div>
+              <div class="step-body"><h2>Run the installer</h2><p>Launch the installer as an administrator and accept the standard configuration.</p><div class="callout caution"><b>!</b><span><strong>Before continuing</strong> Close all open Foobar sessions on this workstation.</span></div></div>
               <button class="step-menu">•••</button>
             </article>
 
             <article class="step-card linked">
               <div class="drag">⠿</div><div class="step-number link-number">↳</div>
-              <div class="step-body"><div class="step-kind purple">SUB-PROCEDURE</div><h2>Reboot computer <span class="link-arrow">↗</span></h2><p>Executes the approved workstation reboot sequence.</p><div class="meta-line"><span class="tag">REBOOT-COMPUTER</span><span class="constraint">Version <strong>≥2.0.0, &lt;3.0.0</strong></span><span class="resolved">Resolves to v2.3.4</span></div></div>
+              <div class="step-body"><h2>Reboot computer <span class="link-arrow">↗</span></h2><p>Executes the approved workstation reboot sequence.</p><div class="meta-line"><span class="tag">REBOOT-COMPUTER</span><span class="constraint">Version <strong>≥2.0.0, &lt;3.0.0</strong></span><span class="resolved">Resolves to v2.3.4</span></div></div>
               <button class="step-menu">•••</button>
             </article>
 
             <article class="step-card">
               <div class="drag">⠿</div><div class="step-number">4</div>
-              <div class="step-body"><div class="step-kind">VERIFICATION</div><h2>Verify the installed version</h2><p>Open Foobar and record the version shown under Help → About.</p><div class="input-preview"><span>↳</span><div><small>OPERATOR RESPONSE</small><strong>Installed version</strong></div><span class="type-pill">Text</span></div></div>
+              <div class="step-body"><h2>Verify the installed version</h2><p>Open Foobar and record the version shown under Help → About.</p><div class="input-preview"><span>↳</span><div><small>Operator response</small><strong>Installed version</strong></div><span class="type-pill">Text</span></div></div>
               <button class="step-menu">•••</button>
             </article>
 
             <button class="add-step" id="add-step" type="button"><span>＋</span>Add step <kbd>Ctrl K</kbd></button>
           </div>
 
-          <aside class="inspector">
-            <div class="inspector-tabs"><button class="selected">Details</button><button>History</button></div>
-            <div class="field-group"><label>Procedure ID</label><div class="readonly">INSTALL-FOOBAR <span>⧉</span></div></div>
-            <div class="field-group"><label>Owner</label><div class="select-field"><span class="mini-avatar">OP</span>Operations Engineering <span>⌄</span></div></div>
-            <div class="field-group"><label>Tags</label><div class="tags-field"><span>workstation ×</span><span>software ×</span><b>＋</b></div></div>
-            <div class="field-group"><label>Estimated duration</label><div class="plain-field">8 minutes</div></div>
-            <hr>
-            <div class="panel-title"><strong>Version settings</strong><span>⌃</span></div>
-            <label class="check-row"><input type="checkbox" checked><span><strong>Lock after publishing</strong><small>Published versions cannot be edited.</small></span></label>
-            <label class="check-row"><input type="checkbox" checked><span><strong>Require signed completion</strong><small>Operators sign every status change.</small></span></label>
-            <hr>
-            <div class="panel-title"><strong>Collaborators</strong><span>＋</span></div>
-            <div class="collaborators"><span class="avatar orange">AK</span><span class="avatar blue">JR</span><span class="avatar green">LM</span><small>3 editing</small></div>
-          </aside>
         </div>
       </section>
     </main>
