@@ -1,0 +1,32 @@
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+
+
+PACKAGE_DIR = Path(__file__).parent
+STATIC_DIR = PACKAGE_DIR / "static"
+
+app = FastAPI(title="Procedures UI Concept", docs_url=None, redoc_url=None)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def index() -> RedirectResponse:
+    return RedirectResponse("/constructor")
+
+
+@app.get("/constructor", include_in_schema=False)
+def constructor() -> FileResponse:
+    return FileResponse(STATIC_DIR / "constructor.html")
+
+
+@app.get("/executor", include_in_schema=False)
+def executor() -> FileResponse:
+    return FileResponse(STATIC_DIR / "executor.html")
+
+
+@app.get("/health", include_in_schema=False)
+def health() -> dict[str, str]:
+    return {"status": "ok"}
